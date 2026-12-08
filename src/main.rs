@@ -1,3 +1,99 @@
+// IMPLEMENTASI GABUNGAN
+// DARI SEMUA BAGIAN PROJEKNYA
+
+use std::io;
+
+mod Bilangan_Kompleks;
+use Bilangan_Kompleks::BilanganKompleks;
+use Bilangan_Kompleks::Print_Bilangan_Kompleks;
+
 fn main() {
-    println!("Hello, world!");
+    // BAGIAN PENGGUNAAN
+    // BILANGAN KOMPLEKS
+    println!("MASUKKAN BILANGAN KOMPELKS HARUS");
+    println!("TITIK KOMA SEPERTI 1.0, 3.0, -2.0,...");
+
+    println!("MASUKKAN INPUT A REAL: ");
+    let mut input_a_real = String::new();
+
+    io::stdin()
+        .read_line(&mut input_a_real)
+        .expect("INPUT HARUS TERBACA!");
+
+    let a_real: f64 = input_a_real.trim().parse().expect("HARUS TIPE DATA F64!");
+    println!();
+
+    println!("MASUKKAN INPUT B REAL: ");
+    let mut input_b_real = String::new();
+
+    io::stdin()
+        .read_line(&mut input_b_real)
+        .expect("INPUT HARUS TERBACA!");
+
+    let b_real: f64 = input_b_real.trim().parse().expect("HARUS TIPE DATA F64");
+
+    println!("MASUKKAN INPUT A IMAG: ");
+    let mut input_a_imag = String::new();
+
+    io::stdin()
+        .read_line(&mut input_a_imag)
+        .expect("INPUT HARUS TERBACA!");
+
+    let a_imag: f64 = input_a_imag.trim().parse().expect("HARUS TIPE DATA F64");
+
+    println!("MASUKKAN INPUT B IMAG: ");
+    let mut input_b_imag = String::new();
+
+    io::stdin()
+        .read_line(&mut input_b_imag)
+        .expect("INPUT HARUS TERBACA!");
+
+    let b_imag: f64 = input_b_imag.trim().parse().expect("HARUS TIPE DATA F64");
+
+    // IMPLEMENTASI OPERASI HITUNG
+    // TERUTAMA PERTAMBAHAN, PENGURANGAN,
+    // PERKALIAN, DAN PEMBAGIAN.
+
+    // GABUNGKAN DAHULU KE DALAM SATU VARIABEL
+    // TERUTAMA DENGAN PEMANGGILAN STRUCT BILANGAN KOMPLEKS.
+    let a = BilanganKompleks {
+        real: a_real,
+        imag: a_imag,
+    };
+
+    let b = BilanganKompleks {
+        real: b_real,
+        imag: b_imag,
+    };
+
+    // MENAMPILKAN HASIL PADA
+    // INPUT BILANGAN KOMPLEKS
+    println!("INPUT DARI A BILANGAN KOMPLEKS: ");
+    Print_Bilangan_Kompleks(a);
+
+    println!("INPUT DARI B BILANGAN KOMPLEKS: ");
+    Print_Bilangan_Kompleks(b);
+
+    // MEMULAI OPERASI PERHITUNGAN
+    // PADA BILANGAN KOMPLEKS
+    let pertambahan = a + b;
+    let pengurangan = a - b;
+    let perkalian = a * b;
+    let pembagian = a / b;
+
+    println!("HASIL OUTPUT BILANGAN KOMPLEKS");
+
+    print!("PERTAMBAHAN: ");
+    Print_Bilangan_Kompleks(pertambahan);
+
+    print!("PENGURANGAN: ");
+    Print_Bilangan_Kompleks(pengurangan);
+
+    print!("PERKALIAN: ");
+    Print_Bilangan_Kompleks(perkalian);
+
+    print!("PEMBAGIAN: ");
+    Print_Bilangan_Kompleks(pembagian);
+
+    println!("PENGUJIAN BILANGAN KOMPLEKS SUDAH BERAKHIR!");
 }
