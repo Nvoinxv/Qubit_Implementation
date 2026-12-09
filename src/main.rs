@@ -3,13 +3,25 @@
 
 use std::io;
 
+// IMPORT FILE DARI
+// BILANGAN KOMPLEKS
 mod Bilangan_Kompleks;
+
+// PANGGIL FUNGSI YANG ADA
+// DI BILANGAN KOMPLEKS
 use Bilangan_Kompleks::BilanganKompleks;
 use Bilangan_Kompleks::Print_Bilangan_Kompleks;
+
+// IMPORT FILE
+// DARI QUBIT
+mod Qubit;
+use Qubit::QubitStruct;
+use Qubit::print_qubit;
 
 fn main() {
     // BAGIAN PENGGUNAAN
     // BILANGAN KOMPLEKS
+
     println!("MASUKKAN BILANGAN KOMPELKS HARUS");
     println!("TITIK KOMA SEPERTI 1.0, 3.0, -2.0,...");
 
@@ -96,4 +108,23 @@ fn main() {
     Print_Bilangan_Kompleks(pembagian);
 
     println!("PENGUJIAN BILANGAN KOMPLEKS SUDAH BERAKHIR!");
+
+    // MEMULAI PERHITUNGAN QUBIT
+    // DI SINI HANYA TESTING SAJA
+    println!("MEMULAI PERHITUNGAN QUBIT");
+
+    // KITA MENGGUNAKAN INPUT DARI BILANGAN
+    // KOMPLEKS TADI BIAR TIDAK MENAMBAHKAN PENGERJAAN
+    // YANG BERLEBIHAN.
+    let alpha_: BilanganKompleks = a;
+    let beta_: BilanganKompleks = b;
+
+    let penggabungan_alpha_beta = {
+        QubitStruct {
+            alpha: alpha_,
+            beta: beta_,
+        }
+    };
+
+    let perhitungan_qubit = QubitStruct::perhitungan_qubit(penggabungan_alpha_beta);
 }
