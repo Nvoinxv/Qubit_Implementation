@@ -45,15 +45,15 @@ impl Div for BilanganKompleks {
     fn div(self, x: BilanganKompleks) -> Self {
         // PENYEBUT INI DI PANGKATKAN C DAN D
         // DENGAN 2
-        let penyebut = (self.imag * self.imag) + (x.real * x.real);
+        let penyebut = (x.real * x.real) + (x.imag * x.imag);
 
         if penyebut == 0.0 {
             println!("TIDAK BISA DIBAGI DENGAN NOL!");
         }
 
         Self {
-            real: (x.real * self.real) + (x.imag * self.imag) / penyebut,
-            imag: (x.imag * self.real) + (x.real * self.imag) / penyebut,
+            real: ((x.real * self.real) + (x.imag * self.imag)) / penyebut,
+            imag: ((x.imag * self.real) + (x.real * self.imag)) / penyebut,
         }
     }
 }

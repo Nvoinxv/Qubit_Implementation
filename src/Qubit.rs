@@ -30,11 +30,11 @@ impl QubitStruct {
         let b_real_2: f64 = (self.beta.real * self.beta.real);
         let beta_numeric: f64 = b_imag_2 + b_real_2;
 
-        if alpha_numeric == 0.0 && beta_numeric == 0.0 {
+        let penggabungan_alpha_beta: f64 = alpha_numeric + beta_numeric;
+
+        if penggabungan_alpha_beta <= 0.0 {
             println!("PROBABILITAS TIDAK BOLEH NOL!");
         }
-
-        let penggabungan_alpha_beta: f64 = alpha_numeric + beta_numeric;
 
         if penggabungan_alpha_beta == 0.0 {
             println!("TIDAK BISA DIBAGI DENGAN NOL!");

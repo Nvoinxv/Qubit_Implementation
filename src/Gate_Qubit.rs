@@ -12,6 +12,7 @@ use crate::Qubit::QubitStruct;
 use std::f64::consts::E;
 use std::f64::consts::PI;
 
+#[derive(Clone, Debug, Copy)]
 pub struct MatrixGateQuantum {
     pub data_matrix: [[BilanganKompleks; 2]; 2], // GW FOKUS PADA 2 * 2
 }
@@ -199,9 +200,11 @@ impl MatrixGateQuantum {
         let beta_matrix: BilanganKompleks =
             (self.data_matrix[1][0] * alpha_awal + self.data_matrix[1][1] * beta_awal);
 
-        return QubitStruct {
+        let qubit_: QubitStruct = QubitStruct {
             alpha: alpha_matrix,
             beta: beta_matrix,
         };
+
+        return QubitStruct::perhitungan_qubit(qubit_);
     }
 }

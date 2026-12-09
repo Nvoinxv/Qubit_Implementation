@@ -1,6 +1,7 @@
 // IMPLEMENTASI GABUNGAN
 // DARI SEMUA BAGIAN PROJEKNYA
 
+use rand::Rng;
 use std::io;
 
 // IMPORT FILE DARI
@@ -23,7 +24,13 @@ use Qubit::print_qubit;
 mod Gate_Qubit;
 use Gate_Qubit::MatrixGateQuantum;
 
+// IMPORT FILE
+// DARI PENGUKURAN QUBIT
+mod Pengukuran;
+use Pengukuran::MeasureQuantum;
+
 fn main() {
+    println!("MEMULAI PROGRAM QUANTUM!");
     // BAGIAN PENGGUNAAN
     // BILANGAN KOMPLEKS
 
@@ -182,4 +189,22 @@ fn main() {
     print_qubit(pi_8_result);
 
     println!("PERHITUNGAN GATE QUBIT SELESAI!");
+
+    // IMPLEMENTASI PENGUKURAN QUBIT
+    // PADA MAIN PROJEK INI.
+    // INI ADALAH BAGIAN AKHIR DARI PROJEKNYA.
+
+    println!("MEMULAI PERHITUNGAN PENGUKURAN QUBIT");
+
+    let measure = MeasureQuantum {
+        random_float_qubit: 0.0,
+        hasil_perhitungan: 0,
+    };
+
+    let hasil_pengukuran_qubit = measure.perhitungan_measure_qubit(penggabungan_alpha_beta);
+
+    println!("HASIL PERHITUNGAN PENGUKURAN QUBIT");
+    print_qubit(hasil_pengukuran_qubit);
+
+    println!("PROGRAM QUANTUM SELESAI!");
 }
