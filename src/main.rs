@@ -18,6 +18,11 @@ mod Qubit;
 use Qubit::QubitStruct;
 use Qubit::print_qubit;
 
+// IMPORT FILE
+// DARI GATE QUANTUM
+mod Gate_Qubit;
+use Gate_Qubit::MatrixGateQuantum;
+
 fn main() {
     // BAGIAN PENGGUNAAN
     // BILANGAN KOMPLEKS
@@ -132,4 +137,49 @@ fn main() {
     print_qubit(perhitungan_qubit);
 
     println!("PERHITUNGAN QUBIT SELESAI!");
+
+    // BAGIAN QUANTUM GATE
+    // UNTUK IMPLEMENTASI DARI main.rs
+    println!("MEMULAI SIMULASI QUANTUM GATE");
+
+    // IMPLEMENTASI GATE
+    // DARI PERHITUNGAN MATRIX
+    let pauli_x_perhitungan: MatrixGateQuantum = MatrixGateQuantum::pauli_x();
+    let pauli_y_perhitungan: MatrixGateQuantum = MatrixGateQuantum::pauli_y();
+    let pauli_z_perhitungan: MatrixGateQuantum = MatrixGateQuantum::pauli_z();
+
+    let hadarmand_perhitungan: MatrixGateQuantum = MatrixGateQuantum::hadarmad();
+    let phase_perhitungan: MatrixGateQuantum = MatrixGateQuantum::phase();
+    let pi_8_perhitungan: MatrixGateQuantum = MatrixGateQuantum::pi_8_gate();
+
+    let pauli_x_result: QubitStruct = pauli_x_perhitungan.perhitungan_gate(penggabungan_alpha_beta);
+    let pauli_y_result: QubitStruct = pauli_y_perhitungan.perhitungan_gate(penggabungan_alpha_beta);
+    let pauli_z_result: QubitStruct = pauli_z_perhitungan.perhitungan_gate(penggabungan_alpha_beta);
+
+    let hadarmard_result: QubitStruct =
+        hadarmand_perhitungan.perhitungan_gate(penggabungan_alpha_beta);
+    let phase_result: QubitStruct = phase_perhitungan.perhitungan_gate(penggabungan_alpha_beta);
+    let pi_8_result: QubitStruct = pi_8_perhitungan.perhitungan_gate(penggabungan_alpha_beta);
+
+    // MENAMPILKAN OUTPUT DARI
+    // IMPLEMENTASI GATE MATRIX
+    println!("HASIL PAULI X: ");
+    print_qubit(pauli_x_result);
+
+    println!("HASIL PAULI Y: ");
+    print_qubit(pauli_y_result);
+
+    println!("HASIL PAULI Z: ");
+    print_qubit(pauli_z_result);
+
+    println!("HASIL HADARMARD: ");
+    print_qubit(hadarmard_result);
+
+    println!("HASIL PHASE: ");
+    print_qubit(phase_result);
+
+    println!("HASIL PI/8: ");
+    print_qubit(pi_8_result);
+
+    println!("PERHITUNGAN GATE QUBIT SELESAI!");
 }

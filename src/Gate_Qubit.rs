@@ -3,17 +3,17 @@
 // LOGIKA PADA QUANTUM COMPUTING.
 // INI IBARAT OR, NOT, AND, DLL VERSI KOMPUTER QUANTUM
 
-use create::Bilangan_Kompleks::BilanganKompleks;
-use create::Qubit::QubitStruct;
+use crate::Bilangan_Kompleks::BilanganKompleks;
+use crate::Qubit::QubitStruct;
 
 // INI AKAN BERGUNA
 // ATAU DIPAKAI
 // TERUTAMA GATE PI/8
-const PI: f64 = 3.141592653589793238462;
-const EULAR: f64 = 2.71828182845904523536;
+use std::f64::consts::E;
+use std::f64::consts::PI;
 
-struct MatrixGateQuantum {
-    data_matrix: [[BilanganKompleks; 2]; 2], // GW FOKUS PADA 2 * 2
+pub struct MatrixGateQuantum {
+    pub data_matrix: [[BilanganKompleks; 2]; 2], // GW FOKUS PADA 2 * 2
 }
 
 // DI SINI BERISI
@@ -74,7 +74,7 @@ impl MatrixGateQuantum {
         }
     }
 
-    pub fn pauli_z(self) -> MatrixGateQuantum {
+    pub fn pauli_z() -> MatrixGateQuantum {
         MatrixGateQuantum {
             data_matrix: [
                 [
@@ -101,8 +101,8 @@ impl MatrixGateQuantum {
         }
     }
 
-    pub fn hadarmad(self) -> MatrixGateQuantum {
-        let kondisi_superposisi: f64 = 1.0 / (2.0).sqrt();
+    pub fn hadarmad() -> MatrixGateQuantum {
+        let kondisi_superposisi: f64 = 1.0 / (2.0_f64).sqrt();
 
         MatrixGateQuantum {
             data_matrix: [
@@ -130,7 +130,7 @@ impl MatrixGateQuantum {
         }
     }
 
-    pub fn phase(self) -> MatrixGateQuantum {
+    pub fn phase() -> MatrixGateQuantum {
         MatrixGateQuantum {
             data_matrix: [
                 [
@@ -157,7 +157,7 @@ impl MatrixGateQuantum {
         }
     }
 
-    pub fn pi_8_gate(self) -> MatrixGateQuantum {
+    pub fn pi_8_gate() -> MatrixGateQuantum {
         let persamaan_pangkat: f64 = PI / 4.0;
 
         let eular_real: f64 = persamaan_pangkat.cos();
