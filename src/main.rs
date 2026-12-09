@@ -127,4 +127,9 @@ fn main() {
     };
 
     let perhitungan_qubit = QubitStruct::perhitungan_qubit(penggabungan_alpha_beta);
+
+    println!("HASIL PERHITUNGAN QUBIT: ");
+    print_qubit(perhitungan_qubit);
+
+    println!("PERHITUNGAN QUBIT SELESAI!");
 }
